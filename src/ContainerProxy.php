@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+/**
+ * This file is part of Hyperf Nano.
+ *
+ * @link     https://www.hyperf.io
+ * @document https://nano.hyperf.wiki
+ * @contact  group@hyperf.io
+ * @license  https://github.com/hyperf/nano/blob/master/LICENSE
+ */
+
+namespace Hyperf\Nano;
+
+use Hyperf\Contract\ContainerInterface;
+use Hyperf\HttpServer\Contract\RequestInterface;
+use Hyperf\HttpServer\Contract\ResponseInterface;
+
+class ContainerProxy implements BoundInterface, ContainerInterface
+{
+    private ?RequestInterface $request;
+
+    private ?ResponseInterface $response;
+
+    public function __construct(private ContainerInterface $container)
+    {
+        $this->request = $container->get(RequestInterface::class);
+        $this->response = $container->get(ResponseInterface::class);
+    }
+
+    public function __call($name, $arguments)
+    {
+        return $this->container->{$name}(...$arguments);
+    }
+
+    public function get($id)
+    {
+        return $this->container->get($id);
+    }
+
+    public function define(string $name, $definition): void
+    {
+        $this->container->define($name, $definition);
+    }
+
+    public function has($id): bool
+    {
+        return $this->container->has($id);
+    }
+
+    public function make(string $name, array $parameters = [])
+    {
+        return $this->container->make($name, $parameters);
+    }
+
+    public function set(string $name, $entry): void
+    {
+        $this->container->set($name, $entry);
+    }
+
+    public function unbind(string $name): void
+    {
+        /* @phpstan-ignore-next-line */
+        $this->container->unbind($name);
+    }
+}

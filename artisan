@@ -1,0 +1,19 @@
+<?php
+use Hyperf\Contract\StdoutLoggerInterface;
+use Hyperf\Nano\Factory\AppFactory;
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+$app = AppFactory::create();
+
+$app->addCommand('echo {--name=Nano}', function($name){
+    $this->output->info("Hello, {$name}");
+})->setDescription('The echo command.');
+
+// $app->addCrontab($rule, $crontab)
+
+$app->addCrontab('* * * * * *', function(){
+    $this->get(StdoutLoggerInterface::class)->info('execute every second!');
+});
+
+$app->run();

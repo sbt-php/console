@@ -1,0 +1,84 @@
+{
+  "name": "ext/console",
+  "type": "project",
+  "license": "MIT",
+  "keywords": [
+    "php",
+    "swoole",
+    "async",
+    "coroutine",
+    "console",
+    "command",
+    "command-line"
+  ],
+  "description": "Swoole Console application framework.",
+  "autoload": {
+    "psr-4": {
+      "Hyperf\\Nano\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "HyperfTest\\Nano\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.3",
+    "brick/math": "^0.14.1",
+    "dragonmantank/cron-expression": "^3.6",
+    "friendsofhyperf/command-signals": "^3.1",
+    "friendsofhyperf/pretty-console": "^3.1",
+    "hyperf/async-queue": "^3.1",
+    "hyperf/cache": "^3.1",
+    "hyperf/command": "^3.0.0",
+    "hyperf/config": "^3.0.0",
+    "hyperf/context": "^3.0.16",
+    "hyperf/contract": "^3.0.0",
+    "hyperf/crontab": "^3.1",
+    "hyperf/database-sqlite": "^3.1",
+    "hyperf/db": "^3.1",
+    "hyperf/di": "^3.0.0",
+    "hyperf/elasticsearch": "^3.1",
+    "hyperf/framework": "^3.0.0",
+    "hyperf/guzzle": "^3.1",
+    "hyperf/http-server": "^3.1",
+    "hyperf/kafka": "^3.1",
+    "hyperf/model-listener": "^3.1",
+    "hyperf/paginator": "^3.1",
+    "hyperf/process": "^3.1",
+    "hyperf/server": "^3.1",
+    "hyperf/signal": "^3.1",
+    "hyperf/socket": "^3.1",
+    "hyperf/stringable": "^3.0.0",
+    "hyperf/support": "^3.0.0",
+    "hyperf/tappable": "^3.0.0",
+    "hyperf/task": "^3.1",
+    "symfony/finder": "^7.4"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.0",
+    "swoole/ide-helper": "^4.5.2",
+    "symfony/var-dumper": "^7.4"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "process-timeout": 300
+  },
+  "scripts": {
+    "test": "co-phpunit -c phpunit.xml --colors=always",
+    "analyse": "phpstan analyse --memory-limit=-1 -l 5 -c phpstan.neon",
+    "cs-fix": "php-cs-fixer fix $1"
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-master": "2.0-dev"
+    },
+    "hyperf": {
+      "config": "Hyperf\\Nano\\ConfigProvider"
+    }
+  }
+}
